@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HavenHub - Elevate your interior with quality furniture and décor. Shop stylish home furnishings, modern furniture, and timeless pieces for your dream home." />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="Pagination.css">
+  <title>HavenHub webpage</title>
+</head>
+
+<body>
+  <nav class="nav_bar">
+    <div class="nav__header">
+      <div class="nav__logo">
+
+        <a href="#" class="logo">HavenHub</a>
+
+      </div>
+      <div class="nav__menu__btn" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#product">Products</a></li>
+      <li><a href="#" id="contact-link">Contact</a></li>
+    </ul>
+    <div class="nav__search" id="nav-search">
+      <input type="text" placeholder="Search" />
+      <span><i class="ri-search-2-line"></i></span>
+      <button id="wishlist-btn" class="nav-icon-btn" aria-label="Wishlist">
+        <i class="ri-heart-line"></i>
+        <span class="icon-badge" id="wishlist-count">0</span>
+      </button>
+      <button id="cart-btn" class="nav-icon-btn" aria-label="View Cart">
+        <i class="ri-shopping-cart-line"></i>
+        <span class="icon-badge" id="cart-count">0</span>
+      </button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <i class="ri-sun-line"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox__close">&times;</span>
+    <img class="lightbox__content" id="lightbox-img">
+    <div class="lightbox__caption"></div>
+  </div>
+
+  <!-- Contact Form Modal -->
+  <div id="contact-modal" class="modal">
+    <div class="modal__content">
+      <span class="modal__close">&times;</span>
+      <h2>Contact Us</h2>
+      <form id="contact-form" class="contact__form">
+        <div class="form__group">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form__group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form__group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form__group">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="form__submit">Send Message</button>
+      </form>
+      <div id="form-success" class="form__message" style="display: none;">
+        <i class="ri-checkbox-circle-line"></i> Thank you! Your message has been sent successfully.
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal__content modal__content--large">
+      <span class="modal__close" id="cart-modal-close">&times;</span>
+      <h2><i class="ri-shopping-cart-line"></i> Shopping Cart</h2>
+      <div id="cart-items" class="cart__items">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart__summary">
+        <div class="cart__total">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart__total">
+          <span>Tax (10%):</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="cart__total cart__total--grand">
+          <span>Total:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn-checkout" id="checkout-btn">Proceed to Checkout</button>
+        <button class="btn-clear-cart" id="clear-cart-btn">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="modal">
+    <div class="modal__content modal__content--large">
+      <span class="modal__close" id="wishlist-modal-close">&times;</span>
+      <h2><i class="ri-heart-line"></i> My Wishlist</h2>
+      <div id="wishlist-items" class="wishlist__items">
+        <p class="empty-wishlist">Your wishlist is empty</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <header class="section__container header__container" id="home">
+    <div class="header__image">
+      <img src="images/header.jpg" alt="header" />
+    </div>
+    <div class="header__content">
+      <div>
+        <h1>Elevate Your Interior</h1>
+        <p>
+          We bring together style, comfort, and quality to create interior that inspire every day.
+          Transform your home with timeless pieces, curated by design experts.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section__container deals__container">
+    <div class="deals__card">
+      <h2 class="section__header"><span>&#128715;</span> Style Deals You'll Love</h2>
+      <p>Shop the latest trends for you home without overspending.</p>
+    </div>
+    <div class="deals__card">
+      <span><i class="ri-cash-line"></i></span>
+      <h4>Extra Rewards</h4>
+      <p>Earn bonus points and cashback every time you shop with us!</p>
+    </div>
+    <div class="deals__card">
+      <span><i class="ri-calendar-schedule-line"></i></span>
+      <h4>Flexible Payments</h4>
+      <p>
+        Pay your way - split your bill over 30 days with zero interest.
+      </p>
+    </div>
+    <div class="deals__card">
+      <span><i class="ri-money-rupee-circle-line"></i></span>
+      <h4>Smart Savings</h4>
+      <p>
+        Enjoy designer style for less with our best-price guarantee.
+      </p>
+    </div>
+  </section>
+
+  <section class="section__container about__container" id="about">
+    <div class="about__header">
+      <div>
+        <h2 class="section__header">About us</h2>
+        <p class="section__description">
+          we believe every home deserves to be a masterpiece. Our passion is to design
+          and curate premium interior products that bring style, comfort, and character
+          to every home. With a passion for detail and a love for beautiful spaces, we offer
+          timeless furniture and décor that make your interiors truly yours.
+        </p>
+      </div>
+      <button class="about__btn">Learn More</button>
+    </div>
+    <div class="about__content">
+      <div class="about__image">
+        <img src="assets/about.png" alt="about" />
+      </div>
+      <div class="about__grid">
+        <div class="about__card">
+          <h3>1.</h3>
+          <h4>Meet us</h4>
+          <p>
+            We’re a passionate team obsessed with beautiful interiors and thoughtful details.
+          </p>
+        </div>
+        <div class="about__card">
+          <h3>2.</h3>
+          <h4>What we offer</h4>
+          <p>
+            From curated furniture collections to unique décor pieces, we provide everything you need to style your
+            space.
+          </p>
+        </div>
+        <div class="about__card">
+          <h3>3.</h3>
+          <h4>How we work</h4>
+          <p>We blend modern trends with classic craftsmanship, ensuring every piece is both stylish and built to last..
+          </p>
+        </div>
+        <div class="about__card">
+          <h3>4.</h3>
+          <h4>Our Vision</h4>
+          <p>
+            Quality, comfort, and timeless design — every purchase is an investment in your dream home.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section__container product__container" id="product">
+    <h2 class="section__header">Products</h2>
+    <div class="product__grid">
+
+      <!-- Pagination controls for the product section -->
+
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Stackable Chair</h4>
+        <p>$37.00</p>
+        <img src="images/img 1.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Lamp Tool</h4>
+        <p>$45.00</p>
+        <img src="images/img 2.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Dining Chair</h4>
+        <p>$55.00</p>
+        <img src="images/img 3.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Hand Base Lamp</h4>
+        <p>$35.00</p>
+        <img src="images/img 4.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Stylish Chair</h4>
+        <p>$55.00</p>
+        <img src="images/chair&ottemon.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+      <div class="product__card">
+        <button class="wishlist-icon" aria-label="Add to wishlist">
+          <i class="ri-heart-line"></i>
+        </button>
+        <h4>Vintage Chair</h4>
+        <p>$185.00</p>
+        <img src="images/vintage chair.png" alt="product" class="product__image" />
+        <div class="product__actions">
+          <button class="btn-cart"><i class="ri-shopping-cart-line"></i> Add to Cart</button>
+          <button class="btn-view"><i class="ri-eye-line"></i></button>
+        </div>
+      </div>
+    </div>
+    <br /><br /><br />
+
+    <div class="pagination">
+      <a href="index.html#product" class="pagination-item active">1</a>
+      <a href="page2.html" class="pagination-item">2</a>
+      <a href="page3.html" class="pagination-item">3</a>
+      <a href="page2.html" class="pagination-item">></a>
+    </div>
+
+  </section>
+
+  <section class="section__container client__container">
+    <div class="client__content">
+      <h2 class="section__header">What Our Customers Love About Us</h2>
+      <p class="section__description">
+        Real stories from real people. Discover how our quality furniture,
+        seamless service, and special offers make every home feel extraordinary.
+
+      </p>
+      <!-- Slider main container -->
+      <div class="swiper">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <div class="swiper-slide">
+            <div class="client__card">
+              <img src="images/user-2.avif" alt="user" />
+              <div>
+                <p>
+                  The quality exceeded my expectations! HavenHub helped me completely refresh my home.
+                  The craftsmanship is amazing, and the delivery was right on time. I'll definitely shop here again!
+
+                </p>
+                <h4>David Matthew</h4>
+                <h5></h5>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="client__card">
+              <img src="images/user-40.jpg" alt="user" />
+              <div>
+                <p>
+                  Affordable style, just what I needed."I was worried about sticking to a budget, but Havenhub
+                  had stylish pieces that didn’t break the bank. Plus, the cashback offer was a pleasant surprise!
+
+                </p>
+                <h4>Sarah shah</h4>
+                <h5></h5>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="client__card">
+              <img src="images/user-60.jpg" alt="user" />
+              <div>
+                <p>
+                  Customer service that truly cares. From order to delivery, I felt supported every step of the way.
+                  The team went out of their way to answer my questions and ensure everything went smoothly.
+
+                </p>
+                <h4>priya patel</h4>
+                <h5></h5>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="client__card">
+              <img src="images/user-5.avif" alt="user" />
+              <div>
+                <p>
+                  Perfect fit for my new apartment! Their product recommendations were spot-on,
+                  and I love how the furniture complements my space. Beautiful, affordable, and hassle-free.
+
+                </p>
+                <h4>Aryan sharma</h4>
+                <h5></h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="section__container footer__container">
+      <div class="footer__col">
+        <div class="footer__logo">
+
+          <a href="#" class="logo">HavenHub</a>
+
+        </div>
+        <p>
+          Elevate your home with furniture that combines timeless elegance with everyday functionality.
+        </p>
+        <ul class="footer__socials">
+          <li>
+            <a href="#"><i class="ri-facebook-fill"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="ri-twitter-fill"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="ri-linkedin-fill"></i></a>
+          </li>
+          <li>
+            <a href="#"><i class="ri-pinterest-fill"></i></a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul class="footer__links">
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Resources</h4>
+        <ul class="footer__links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Support</h4>
+        <ul class="footer__links">
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliates</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- <div class="footer__bar">
+        Copyright © 2024 Web Design Mastery. All rights reserved.
+      </div> -->
+  </footer>
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
